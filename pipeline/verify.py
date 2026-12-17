@@ -37,19 +37,28 @@ def post_lines(raw):
     body = raw.split("\n---\n", 1)[1]
     body = re.split(r"^## References\s*$", body, maxsplit=1, flags=re.M)[0]
     out, fence, calc, current = [], False, None, None   # current: whose turn it is (they do the next sum)
-    callout = False                                       # inside a '> [!story]' / '> [!key]' box (not spoken)
+    callout = False                                       # inside a '> [!story]' (spoken) or '> [!key]' (not) box
     for line in body.split("\n"):
         s = line.strip()
         if not fence and s.startswith(">"):
-            callout = callout or bool(re.match(r"^>\s*\[!", s))
-            if callout:
+            m = re.match(r"^>\s*\[!(\w+)\]\s*(.*)$", s)
+            if m:
+                callout = m.group(1).lower()
+                if callout == "story" and m.group(2).strip():
+                    out.append(("text", None, m.group(2)))
                 continue
-            s = re.sub(r"^>\s?", "", s)                  # a plain quote (a text message, a formula) is spoken
+            if callout and callout != "story":       # '> [!key]' findings: not spoken
+                continue
+            s = re.sub(r"^>\s?", "", s)                  # a plain quote, or the story note: spoken
             line = s
         else:
             callout = False
-        if s.startswith("#"):
+        if s.startswith("#") and not fence:
             current = None
+            heading = re.sub(r"^#{1,6}\s+", "", s)
+            if heading.strip():
+                out.append(("heading", None, heading))           # read by the Narrator
+            continue
         if s.startswith("```"):
             if not fence:
                 fence, calc = True, ([] if s[3:].strip() == "calc" else None)
@@ -89,6 +98,8 @@ def verify(post_path, script_path):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     lines = [x[:2] for x in script["lines"]]
     calc_lines = {i for i, x in enumerate(script["lines"]) if len(x) > 2 and x[2] == "calc"}
+    label_lines = {i for i, x in enumerate(script["lines"]) if len(x) > 2 and x[2] == "label"}
+    bad_labels = [x[1] for x in script["lines"] if len(x) > 2 and x[2] == "label" and x[1] != "About this story."]
     cast = set(script["cast"])
     hay = " " + " ".join(w for _, t in lines for w in words(t)) + " "
     by_speaker = {}
@@ -100,7 +111,7 @@ def verify(post_path, script_path):
     said = lambda kind, who, t: (who + ": " + t) if kind == "dialogue" and who not in cast else t   # labels are words too
     post_hay = " " + " ".join(w for kind, who, t in plines if kind != "calc" for w in words(said(kind, who, t))) + " "
     for i, (spk, t) in enumerate(lines):
-        if i not in calc_lines and not contains(post_hay, words(t)):
+        if i not in calc_lines and i not in label_lines and not contains(post_hay, words(t)):
             extra.append(f"{spk}: {t[:80]}")
     for kind, who, text in plines:
         if kind == "calc":
@@ -114,6 +125,10 @@ def verify(post_path, script_path):
             if w and " ".join(w) not in by_speaker.get(who, set()):
                 speaker_err.append(f"{who}: {text[:80]}")
             continue
+        if kind == "heading":
+            if " ".join(words(text)) not in by_speaker.get("Narrator", set()):
+                missing.append("heading: " + text[:90])
+            continue
         if kind == "dialogue":           # a bold label that is not a character: its words must still be spoken
             text = who + ": " + text
         if not contains(hay, words(text)):
@@ -124,7 +139,13 @@ def verify(post_path, script_path):
     for label, items in (("missing", missing), ("speaker", speaker_err), ("numbers", number_err), ("added", extra)):
         for x in items[:20]:
             print(f"  {label}: {x}")
-    return not (missing or speaker_err or number_err or extra)
+    refs = re.search(r"^## References\s*$", raw, flags=re.M)
+    tail = words(raw[refs.end():]) if refs else []
+    leaked = refs and any(len(words(t)) >= 6 and contains(" " + " ".join(tail) + " ", words(t)) and
+                          not contains(post_hay, words(t)) for _, t in lines)
+    if bad_labels or leaked:
+        print(f"  {'unexpected label ' + repr(bad_labels) if bad_labels else ''}{' references were spoken' if leaked else ''}")
+    return not (missing or speaker_err or number_err or extra or bad_labels or leaked)
 
 
 if __name__ == "__main__":

@@ -264,14 +264,18 @@ def render_part(args):
     voices = load_cast(slug, cast)
     rng = random.Random(SEED * 1000 + a)
     out, starts, words, t = [], [], [], 0
+    prev_mark = ""
     prev_spk, prev_text = None, ""
     for i in range(a, b):
         spk, text = lines[i][0], lines[i][1]
+        mark = lines[i][2] if len(lines[i]) > 2 else ""
         v = voices[spk]
         n_words = len(text.split())
         if i > a:
             if i in sections:
                 kind = "section"
+            elif prev_mark in ("heading", "label"):
+                kind = "narr"                               # a beat after a chapter title or the note's label
             elif spk == prev_spk:
                 kind = "long" if n_words >= 40 else "para"
             elif "Narrator" in (spk, prev_spk):
@@ -293,6 +297,10 @@ def render_part(args):
                 out.append(g)
                 t += len(g)
             said, speed = speakable(s), speed_for(s, float(v["speed"]))
+            if mark == "heading":                           # a chapter title: a little slower, ending as a statement
+                speed *= 0.93
+                if not said.rstrip().endswith((".", "?", "!")):
+                    said = said.rstrip().rstrip(":") + "."
             clip, timing = say(tts, said, v["voice"], speed)
             # Kokoro hurries through long sentences (a 30-word sentence comes out near 210 words a minute). If one
             # runs faster than MAX_WPM, say it again, slower, so it matches the pace of the rest
@@ -300,13 +308,13 @@ def render_part(args):
             if n >= 8 and len(clip) and n / (len(clip) / SR) * 60 > MAX_WPM:
                 slower = max(0.75, speed * MAX_WPM / (n / (len(clip) / SR) * 60))
                 clip, timing = say(tts, said, v["voice"], slower)
-            if len(lines[i]) < 3:                              # word timings (not for calc lines: their words are not the page's)
+            if mark != "calc":                                 # word timings (not for calc lines: their words are not the page's)
                 found = timing and timed_words(timing[0], s.split(), timing[1], len(clip) / SR, tts)
                 line_words += [round((t - line_t0) / SR + x, 2) for x in (found or word_times(clip, s.split()))]
             out.append(clip)
             t += len(clip)
         words.append(line_words)
-        prev_spk, prev_text = spk, text
+        prev_spk, prev_text, prev_mark = spk, text, (lines[i][2] if len(lines[i]) > 2 else "")
     return (np.concatenate(out) if out else np.zeros(0, np.float32)), starts, words
 
 

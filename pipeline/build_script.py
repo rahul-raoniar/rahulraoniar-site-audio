@@ -6,7 +6,10 @@ Rules (from the handoff, checked by verify.py):
 - '**Name:** text' is that character's line. Narration paragraphs go to the Narrator.
 - A list or calc block right after a character's line is said by that character ("Seven things." then the list);
   after a heading or a narration paragraph it is the Narrator's.
-- Headings, callouts ('> [!story]', '> [!key]'), images, footnote markers and link URLs are not spoken; link text is.
+- Headings are read by the Narrator, like chapter titles (marked "heading"). The '> [!story]' note (who and what is
+  made up) is read by the Narrator after the label "About this story" (marked "label": the site prints it).
+- The '> [!key]' findings box (a repeat of the story), images, footnote markers and link URLs are not spoken;
+  link text is. Nothing from '## References' on is part of the story.
 - A ```calc block becomes one line of readable sentences with every number kept.
 Words are never changed: the text in script.json is the post's own text with the markdown removed. Making it
 easy to pronounce (dashes, symbols) happens only at render time (render.py speakable()).
@@ -83,6 +86,16 @@ def build(post):
         if kind == "heading":
             current = None
             sections.append(len(lines))
+            if plain(content[0]):
+                lines.append([NARRATOR, plain(content[0]), "heading"])       # read like a chapter title
+        elif kind == "callout" and content and content[0].strip().lower().startswith("[!story]"):
+            # 'About this story': who and what is made up. Readers see it on the page, so listeners hear it too.
+            # The label is the one the site prints above the note.
+            current = None
+            note = " ".join([content[0].strip()[len("[!story]"):].strip()] + [c.strip() for c in content[1:]]).strip()
+            if plain(note):
+                lines.append([NARRATOR, "About this story.", "label"])
+                lines.append([NARRATOR, plain(note)])
         elif kind == "para":
             for p in content:
                 d = DIALOGUE.match(p)
@@ -104,7 +117,7 @@ def build(post):
                     lines.append([current or NARRATOR, plain(q)])
         elif kind == "calc":
             lines.append([current or NARRATOR, calc_text(content), "calc"])   # the only words not in the post
-        # callouts, images and other code blocks are not spoken
+        # other callouts ('> [!key]' repeats the story's findings), images and other code blocks are not spoken
     return lines, sections
 
 
