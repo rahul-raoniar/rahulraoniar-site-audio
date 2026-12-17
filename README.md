@@ -22,6 +22,19 @@ The GitHub Action [`audio`](.github/workflows/audio.yml) runs every day at 06:45
    The MP3 and the transcript are then uploaded to the release `ep-<slug>`.
 3. **publish**: adds the new episodes to `manifest.json` and commits it. The site picks it up on its next build.
 
+### Upcoming posts: voiced early, locked until their day
+
+Upcoming posts are only in the private site repo, so they are voiced on Rahul's Mac with [`prerender.py`](pipeline/prerender.py). Each one goes up as a **draft release**. Only people with write access to this repo can see a draft or download its files, and nothing is added to the manifest.
+
+On the post's date, the daily run finds the post live on the site. If the draft was made from exactly the text now live (same `source_sha`), it publishes the draft as it is, with no rendering. If the post was edited after it was voiced, it deletes the draft and voices the post again.
+
+```bash
+python pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts            # every upcoming story post not yet drafted
+python pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts --dry-run  # only list what it would voice
+```
+
+This needs ffmpeg, the model files in `models/`, and `gh` logged in on the Mac. Nothing secret is stored in this repo.
+
 **No secrets are needed.** Posts come from the public website, and releases and commits use the built-in `GITHUB_TOKEN`. Upcoming posts are never voiced: the site only lists posts that are already live, and `discover.py` checks the 06:00 IST rule again.
 
 ## Voices
@@ -32,7 +45,10 @@ All voices and speeds are in [`voices.yaml`](voices.yaml): a default narrator, v
 
 **From GitHub:** go to **Actions → audio → Run workflow**. Leave the slug empty to voice every new or changed post. Give a slug to voice one post. Tick **force** to re-render an unchanged post.
 
-**On your own computer**, you need Python 3.12 and ffmpeg, plus the two model files from the [model-files-v1.0 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), placed in `models/`. Then run:
+**On your own computer**, you need Python 3.12 and ffmpeg, plus two model files:
+
+- `models/v1.1/kokoro-v1.0.int8.onnx` from the [model-files-v1.1 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1). This export reports when each sound is spoken, which gives exact word timings.
+- `models/voices-v1.0.bin` from [model-files-v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Then run:
 
 ```bash
 pip install -r requirements.txt
