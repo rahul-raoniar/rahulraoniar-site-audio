@@ -96,14 +96,29 @@ def main():
             done.append(slug)
             print(f"{slug}: released")
         if done:
+            # manifest.json is one line, so rebasing over a push from the workflow would conflict. Instead, in a
+            # throwaway checkout of the latest main: add these episodes, push; if someone pushed first, again.
+            import time
+            for attempt in range(5):
+                wt = Path(tempfile.mkdtemp()) / "wt"
+                git("fetch", "-q", "origin", "main")
+                git("worktree", "add", "-q", "--detach", str(wt), "origin/main")
+                try:
+                    subprocess.run([sys.executable, str(wt / "pipeline" / "publish.py"), eps], check=True)
+                    w = lambda *a: subprocess.run(["git", "-C", str(wt), *a], capture_output=True, text=True)
+                    w("add", "manifest.json")
+                    if not w("diff", "--cached", "--name-only").stdout.strip():
+                        break
+                    w("commit", "-q", "-m", "Manifest: voiced on the Mac: " + ", ".join(done))
+                    if not w("push", "-q", "origin", "HEAD:main").returncode:
+                        print("manifest.json pushed: the site picks the episodes up on its next build")
+                        break
+                finally:
+                    git("worktree", "remove", "--force", str(wt))
+                time.sleep(5 + 5 * attempt)
+            else:
+                sys.exit("could not push manifest.json after 5 tries")
             git("pull", "-q", "--rebase", "--autostash")
-            subprocess.run([sys.executable, str(ROOT / "pipeline" / "publish.py"), eps], check=True)
-            git("add", "manifest.json")
-            if git("diff", "--cached", "--name-only").stdout.strip():
-                git("commit", "-q", "-m", "Manifest: voiced on the Mac: " + ", ".join(done))
-                git("pull", "-q", "--rebase", "--autostash")
-                git("push", "-q")
-                print("manifest.json pushed: the site picks the episodes up on its next build")
     print(f"\n{len(done)} published, {len(failed)} failed" + (f": {', '.join(failed)}" if failed else ""))
     sys.exit(1 if failed else 0)
 

@@ -172,13 +172,19 @@ jobs:
           mkdir -p eps
           for d in episodes/episode-*; do [ -d "$d" ] && mkdir -p "eps/${d#episodes/episode-}" && cp "$d/episode.json" "eps/${d#episodes/episode-}/"; done
           ls eps
-      - run: python pipeline/publish.py eps
-      - name: Commit manifest.json
+      # manifest.json is one line, so a push from the Mac (mac_publish.py) in the meantime would conflict with a
+      # rebase. Instead: start from the latest main, add these episodes, push; if someone pushed first, again.
+      - name: Update and push manifest.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manifest.json
-          if git diff --cached --quiet; then echo "manifest unchanged"; exit 0; fi
-          git commit -m "Update manifest"
-          git pull --rebase -q
-          git push
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python pipeline/publish.py eps
+            git add manifest.json
+            if git diff --cached --quiet; then echo "manifest unchanged"; exit 0; fi
+            git commit -q -m "Update manifest"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "main moved on, trying again"; sleep $((RANDOM % 10 + 5))
+          done
+          exit 1
