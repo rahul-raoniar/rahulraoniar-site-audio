@@ -6,6 +6,7 @@ Rules (from the handoff, checked by verify.py):
 - '**Name:** text' is that character's line. Narration paragraphs go to the Narrator.
 - A list or calc block right after a character's line is said by that character ("Seven things." then the list);
   after a heading or a narration paragraph it is the Narrator's.
+- The episode opens with the post's title, read by the Narrator (marked "title").
 - Headings are read by the Narrator, like chapter titles (marked "heading"). The '> [!story]' note (who and what is
   made up) is read by the Narrator after the label "About this story" (marked "label": the site prints it).
 - The '> [!key]' findings box (a repeat of the story), images, footnote markers and link URLs are not spoken;
@@ -82,6 +83,8 @@ def build(post):
     """[[speaker, text], ...] plus the indices where a new section starts (for a longer pause)."""
     lines, sections = [], []
     current = None                       # the character whose turn it is, for lists and calc blocks after their line
+    if plain(post.title):
+        lines.append([NARRATOR, plain(post.title), "title"])                # the episode opens with the post's title
     for kind, content in blocks(post.body):
         if kind == "heading":
             current = None

@@ -274,6 +274,8 @@ def render_part(args):
         if i > a:
             if i in sections:
                 kind = "section"
+            elif prev_mark == "title":
+                kind = "section"                            # a full pause after the title, before the story starts
             elif prev_mark in ("heading", "label"):
                 kind = "narr"                               # a beat after a chapter title or the note's label
             elif spk == prev_spk:
@@ -297,7 +299,7 @@ def render_part(args):
                 out.append(g)
                 t += len(g)
             said, speed = speakable(s), speed_for(s, float(v["speed"]))
-            if mark == "heading":                           # a chapter title: a little slower, ending as a statement
+            if mark in ("heading", "title"):                # a title: a little slower, ending as a statement
                 speed *= 0.93
                 if not said.rstrip().endswith((".", "?", "!")):
                     said = said.rstrip().rstrip(":") + "."

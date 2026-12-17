@@ -98,7 +98,14 @@ def verify(post_path, script_path):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     lines = [x[:2] for x in script["lines"]]
     calc_lines = {i for i, x in enumerate(script["lines"]) if len(x) > 2 and x[2] == "calc"}
-    label_lines = {i for i, x in enumerate(script["lines"]) if len(x) > 2 and x[2] == "label"}
+    label_lines = {i for i, x in enumerate(script["lines"]) if len(x) > 2 and x[2] in ("label", "title")}
+    # the title: from the frontmatter, read first, by the Narrator, word for word
+    fm = re.search(r"^title:\s*(.+?)\s*$", raw.split("\n---\n", 1)[0], flags=re.M)
+    want = words(fm.group(1).strip().strip("\"'")) if fm else []
+    first = script["lines"][0] if script["lines"] else ["", "", ""]
+    title_ok = bool(want) and first[2:] == ["title"] and first[0] == "Narrator" and words(first[1]) == want
+    if not title_ok:
+        print("  title: not read first, or not word for word")
     bad_labels = [x[1] for x in script["lines"] if len(x) > 2 and x[2] == "label" and x[1] != "About this story."]
     cast = set(script["cast"])
     hay = " " + " ".join(w for _, t in lines for w in words(t)) + " "
@@ -145,7 +152,7 @@ def verify(post_path, script_path):
                           not contains(post_hay, words(t)) for _, t in lines)
     if bad_labels or leaked:
         print(f"  {'unexpected label ' + repr(bad_labels) if bad_labels else ''}{' references were spoken' if leaked else ''}")
-    return not (missing or speaker_err or number_err or extra or bad_labels or leaked)
+    return not (missing or speaker_err or number_err or extra or bad_labels or leaked or not title_ok)
 
 
 if __name__ == "__main__":

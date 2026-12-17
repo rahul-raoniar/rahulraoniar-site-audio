@@ -21,6 +21,8 @@ from verify import verify, words  # noqa: E402
 def transcript(script):
     out = [f"# {script['title']}", "", "Transcript of the audio version. Every word is from the post.", ""]
     for line in script["lines"]:
+        if line[2:] == ["title"]:
+            continue                                          # already the transcript's heading
         out += [f"**{line[0]}:** {line[1]}", ""]
     return "\n".join(out)
 
