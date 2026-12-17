@@ -1,0 +1,291 @@
+# voices.yaml: one entry per story post. Keys under "characters" must match the **Name:** labels in the post exactly.
+# All voices are stock British voices from Kokoro v1.0. No voice cloning.
+
+default:
+  narrator: {voice: bm_fable, speed: 1.00}
+  pools:   # used for any post or character not listed below
+    F: {child: [bf_lily, bf_alice], young: [bf_alice, bf_lily, bf_isabella], mid: [bf_isabella, bf_alice, bf_emma], old: [bf_emma, bf_isabella]}
+    M: {child: [bm_daniel, bm_lewis], young: [bm_daniel, bm_george, bm_lewis], mid: [bm_george, bm_daniel, bm_lewis], old: [bm_lewis, bm_george, bm_daniel]}
+  speed_by_band: {child: 1.10, young: 1.04, mid: 1.00, old: 0.95, over_70: 0.92}
+
+posts:
+  extreme-value-theory-road-safety-explained:   # published 2026-10-17
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Meera": {voice: bf_isabella, speed: 1.00}   # female, 50 (est.)
+      "Arjun": {voice: bm_daniel, speed: 1.04}   # male, 27 (est.)
+  history-of-the-crosswalk:   # published 2026-10-19
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ira": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
+      "Meher": {voice: bf_lily, speed: 1.10}   # female, 10
+  history-of-the-traffic-light:   # published 2026-10-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Dadu": {voice: bm_lewis, speed: 0.92}   # male, 75 (est.)
+      "Kabir": {voice: bm_daniel, speed: 1.10}   # male, 12
+  how-blind-and-disabled-people-cross-the-street:   # published 2026-10-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Neel": {voice: bm_daniel, speed: 1.04}   # male, 30 (est.)
+      "Kabir": {voice: bm_george, speed: 1.04}   # male, 30 (est.)
+  empirical-bayes-method-road-safety-explained:   # published 2026-10-28
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Meera": {voice: bf_isabella, speed: 1.00}   # female, 50 (est.)
+      "Arjun": {voice: bm_daniel, speed: 1.04}   # male, 27 (est.)
+  the-amber-light-formula:   # published 2026-11-02
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ira": {voice: bf_isabella, speed: 1.00}   # female, 43 (est.)
+      "Meher": {voice: bf_lily, speed: 1.10}   # female, 13
+  women-and-the-journey-home-at-night:   # published 2026-11-04
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Vikram": {voice: bm_george, speed: 1.00}   # male, 40 (est.)
+      "Ananya": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
+  history-of-parking:   # published 2026-11-09
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Sameer": {voice: bm_george, speed: 1.00}   # male, 45 (est.)
+      "Ritu": {voice: bf_isabella, speed: 1.00}   # female, 45 (est.)
+  killed-by-a-traffic-engineer:   # published 2026-11-12
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Leela": {voice: bf_emma, speed: 0.92}   # female, 70 (est.)
+      "Kabir": {voice: bm_daniel, speed: 1.04}   # male, 26
+  the-induced-demand-paradox:   # published 2026-11-20
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Arjun": {voice: bm_daniel, speed: 1.04}   # male, 34
+      "Tara": {voice: bf_alice, speed: 1.04}   # female, 25
+  why-foot-over-bridges-stay-empty:   # published 2026-11-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Rukmini": {voice: bf_emma, speed: 0.92}   # female, 71
+      "Farhan": {voice: bm_george, speed: 1.06}   # male, 27
+  history-of-crash-and-injury-research:   # published 2026-11-27
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Gautam": {voice: bm_lewis, speed: 0.95}   # male, 65 (est.)
+      "Zoya": {voice: bf_alice, speed: 1.04}   # female, 24
+  does-traffic-education-work:   # published 2026-11-29
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Joseph": {voice: bm_lewis, speed: 0.95}   # male, 64
+      "Meera": {voice: bf_isabella, speed: 1.00}   # female, 36
+  the-15-minute-city:   # published 2026-12-03
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Venkat": {voice: bm_lewis, speed: 0.95}   # male, 68
+      "Farida": {voice: bf_isabella, speed: 1.00}   # female, 44
+  last-mile-micro-mobility-revolution:   # published 2026-12-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Nandini": {voice: bf_isabella, speed: 1.00}   # female, 51
+      "Arjun": {voice: bm_daniel, speed: 1.04}   # male, 24
+  history-of-road-markings:   # published 2026-12-09
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ingrid": {voice: bf_emma, speed: 0.95}   # female, 66
+      "Ama": {voice: bf_isabella, speed: 1.00}   # female, 38
+      "Arjun": {voice: bm_daniel, speed: 1.04}   # male, 30 (est.)
+  flyovers-and-tunnels-congestion:   # published 2026-12-10
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Hiroshi": {voice: bm_lewis, speed: 0.95}   # male, 67
+      "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 44
+      "Tunde": {voice: bm_daniel, speed: 1.04}   # male, 33
+  ai-pedestrian-safety-india:   # published 2026-12-11
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Helen": {voice: bf_emma, speed: 0.95}   # female, 61
+      "Lukas": {voice: bm_george, speed: 1.00}   # male, 39
+      "Ananya": {voice: bf_isabella, speed: 1.00}   # female, 36
+  lights-in-the-dark-history-of-street-lighting:   # published 2026-12-12
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Tomasz": {voice: bm_lewis, speed: 0.95}   # male, 64
+      "Nadia": {voice: bf_isabella, speed: 1.00}   # female, 38
+  invisible-soundscape-of-walkability:   # published 2026-12-14
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Hiroshi": {voice: bm_lewis, speed: 0.95}   # male, 67
+      "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 36
+  speed-cameras-lives-or-revenue:   # upcoming 2026-12-19
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Wanjiru": {voice: bf_emma, speed: 0.95}   # female, 55 (est.)
+      "Mateus": {voice: bm_george, speed: 1.00}   # male, 52
+  death-by-pokemon-go-distracted-driving:   # upcoming 2026-12-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 52
+      "Tomasz": {voice: bm_george, speed: 1.00}   # male, 35 (est.)
+  day-samoa-switched-sides:   # upcoming 2026-12-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Nanami": {voice: bf_emma, speed: 0.95}   # female, 55 (est.)
+      "Kino": {voice: bm_george, speed: 1.00}   # male, 45 (est.)
+  bpr-curve:   # upcoming 2026-12-29
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Halina": {voice: bf_emma, speed: 0.95}   # female, 63
+      "Amaru": {voice: bm_george, speed: 1.00}   # male, 38
+  satellite-crash-risk-maps:   # upcoming 2027-01-02
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kenji": {voice: bm_george, speed: 1.00}   # male, 51
+      "Tsitsi": {voice: bf_isabella, speed: 1.00}   # female, 44
+  mcfadden-bart-logit:   # upcoming 2027-01-05
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Arturo": {voice: bm_lewis, speed: 0.95}   # male, 67
+      "Mariam": {voice: bf_isabella, speed: 1.00}   # female, 41
+  car-following-models-history:   # upcoming 2027-01-09
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Efua": {voice: bf_emma, speed: 0.95}   # female, 64
+      "Ilse": {voice: bf_isabella, speed: 1.00}   # female, 46
+  perception-reaction-time-2-5-seconds:   # upcoming 2027-01-12
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Hugo": {voice: bm_lewis, speed: 0.95}   # male, 66
+      "Dilnoza": {voice: bf_isabella, speed: 1.00}   # female, 37
+  futurama-1939:   # upcoming 2027-01-16
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Bodil": {voice: bf_emma, speed: 0.92}   # female, 71
+      "Imani": {voice: bf_isabella, speed: 1.00}   # female, 46
+  congestion-pricing-politics:   # upcoming 2027-01-19
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Anwar": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 44
+  autonomous-vehicles-induced-demand:   # upcoming 2027-01-23
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Sigrid": {voice: bf_emma, speed: 0.95}   # female, 58
+      "Thandiwe": {voice: bf_isabella, speed: 1.00}   # female, 47
+  roadkill-as-data:   # upcoming 2027-01-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Graça": {voice: bf_emma, speed: 0.95}   # female, 56
+      "Kavitha": {voice: bf_isabella, speed: 1.00}   # female, 41
+  how-long-should-a-red-light-be:   # upcoming 2027-01-30
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ruud": {voice: bm_lewis, speed: 0.95}   # male, 68
+      "Ngozi": {voice: bf_isabella, speed: 1.00}   # female, 39
+  from-city-wall-to-boulevard:   # upcoming 2027-02-02
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Jae-won": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Teodora": {voice: bf_isabella, speed: 1.00}   # female, 47
+  roman-roads-2000-years:   # upcoming 2027-02-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Lindiwe": {voice: bf_isabella, speed: 1.00}   # female, 52
+      "Selin": {voice: bf_alice, speed: 1.00}   # female, 39
+  fourth-power-law:   # upcoming 2027-02-09
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Matías": {voice: bm_lewis, speed: 0.95}   # male, 58
+      "Akinyi": {voice: bf_isabella, speed: 1.00}   # female, 46
+  suvs-and-pedestrians:   # upcoming 2027-02-13
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Henrik": {voice: bm_lewis, speed: 0.95}   # male, 63
+      "Chioma": {voice: bf_isabella, speed: 1.00}   # female, 38
+      "Teo": {voice: bm_daniel, speed: 1.04}   # male, 30 (est.)
+  braess-paradox:   # upcoming 2027-02-16
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Mikko": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
+      "Adaeze": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
+  risk-compensation:   # upcoming 2027-02-20
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kojo": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
+      "Isabela": {voice: bf_isabella, speed: 1.00}   # female, 45 (est.)
+      "Tiago": {voice: bm_daniel, speed: 1.04}   # male, 18
+  silent-electric-cars:   # upcoming 2027-02-23
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Tomás": {voice: bm_lewis, speed: 0.95}   # male, 63
+      "Mei Lin": {voice: bf_isabella, speed: 1.00}   # female, 35 (est.)
+  30-kmh-cities:   # upcoming 2027-02-27
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Gareth": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Chiara": {voice: bf_isabella, speed: 1.00}   # female, 52
+      "Deepa": {voice: bf_alice, speed: 1.00}   # female, 47
+      "Valentina": {voice: bf_emma, speed: 1.00}   # female, 39
+  walk-to-school:   # upcoming 2027-03-02
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Hiroko": {voice: bf_emma, speed: 0.95}   # female, 67
+      "Tomasz": {voice: bm_george, speed: 1.00}   # male, 39
+      "Mila": {voice: bf_lily, speed: 1.10}   # female, 8 (est.)
+  traffic-conflict-techniques:   # upcoming 2027-03-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kwame": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Linh": {voice: bf_isabella, speed: 1.00}   # female, 45
+  safety-performance-functions-explained:   # upcoming 2027-03-09
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Mr Baptiste": {voice: bm_lewis, speed: 0.92}   # male, 70 (est.)
+      "Sipho": {voice: bm_george, speed: 0.95}   # male, 63
+      "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 38
+  pedestrian-countdown-timers:   # upcoming 2027-03-13
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kwame": {voice: bm_lewis, speed: 0.95}   # male, 58
+      "Ines": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
+  history-of-the-speed-hump:   # upcoming 2027-03-16
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Priya": {voice: bf_emma, speed: 0.95}   # female, 55 (est.)
+      "Joaquín": {voice: bm_george, speed: 1.00}   # male, 35 (est.)
+  history-of-the-roundabout:   # upcoming 2027-03-20
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Graham": {voice: bm_lewis, speed: 0.95}   # male, 65 (est.)
+      "Amara": {voice: bf_isabella, speed: 1.00}   # female, 35 (est.)
+  why-streets-feel-blind-at-night:   # upcoming 2027-03-23
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Sigrid": {voice: bf_isabella, speed: 1.00}   # female, 49
+      "Amara": {voice: bf_alice, speed: 1.00}   # female, 40 (est.)
+  two-plus-one-roads:   # upcoming 2027-03-27
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Nomvula": {voice: bf_isabella, speed: 1.00}   # female, 50 (est.)
+      "Rafael": {voice: bm_george, speed: 1.00}   # male, 45 (est.)
+  history-of-road-signs:   # upcoming 2027-03-30
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kenji": {voice: bm_lewis, speed: 0.95}   # male, 65 (est.)
+      "Ines": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
+      "Tomás": {voice: bm_daniel, speed: 1.04}   # male, 30 (est.)
+  survival-analysis-pedestrian-waiting-time:   # upcoming 2027-04-03
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Beatriz": {voice: bf_emma, speed: 0.95}   # female, 59
+      "Farida": {voice: bf_alice, speed: 1.04}   # female, 33
+  greenshields-1935:   # upcoming 2027-04-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Olusegun": {voice: bm_lewis, speed: 0.95}   # male, 60 (est.)
+      "Ji-woo": {voice: bf_alice, speed: 1.04}   # female, 32 (est.)
+  random-parameters-mixed-logit-explained:   # upcoming 2027-04-10
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Yusuf": {voice: bm_lewis, speed: 0.95}   # male, 60 (est.)
+      "Sofía": {voice: bf_isabella, speed: 1.00}   # female, 35 (est.)
+  four-step-model-explained:   # upcoming 2027-04-13
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kwabena": {voice: bm_lewis, speed: 0.95}   # male, 63
+      "Marisol": {voice: bf_isabella, speed: 1.00}   # female, 45 (est.)

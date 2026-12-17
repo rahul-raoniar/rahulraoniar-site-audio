@@ -1,0 +1,8 @@
+models/
+out/
+posts/
+eps/
+episodes/
+__pycache__/
+*.wav
+*.mp3

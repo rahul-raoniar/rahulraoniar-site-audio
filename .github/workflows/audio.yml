@@ -1,0 +1,135 @@
+# Voices every published story post on rahulraoniar.com as a podcast-style MP3 (Kokoro, stock British voices).
+# Needs no secrets: posts are read from the live site, and releases and manifest.json use the built-in GITHUB_TOKEN.
+# MP3s and transcripts are release assets (tag ep-<slug>); no audio is ever committed to this repo.
+name: audio
+on:
+  schedule:
+    # 06:45 IST. Posts unlock at 06:00 IST on their date and the site rebuilds then; voicing after that means no
+    # episode ever exists before its post is live. The site picks up the new manifest on its next build.
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Only this post (its slug). Leave empty for every post that is new or changed."
+        required: false
+        default: ""
+      force:
+        description: "Re-render even if the post has not changed"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slugs: ${{ steps.find.outputs.slugs }}
+      any: ${{ steps.find.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - id: find
+        env:
+          SLUG: ${{ inputs.slug }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=""
+          if [ -n "$SLUG" ]; then args="$args --slug $SLUG"; fi
+          if [ "$FORCE" = "true" ]; then args="$args --force"; fi
+          python pipeline/discover.py $args
+
+  render:
+    needs: discover
+    if: needs.discover.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slug: ${{ fromJSON(needs.discover.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Kokoro model files
+        id: models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-model-files-v1.0-int8
+      - if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sSfL -o models/kokoro-v1.0.int8.onnx $base/kokoro-v1.0.int8.onnx
+          curl -sSfL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+      - name: Fetch the post from the live site
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          mkdir -p posts
+          curl -sSfL -o "posts/$SLUG.md" "https://www.rahulraoniar.com/audio-src/$SLUG.md"
+      - name: Script, verify, render, mix
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: python pipeline/run_episode.py "$SLUG" "posts/$SLUG.md" "out/$SLUG"
+      - name: Release the MP3 and transcript
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ matrix.slug }}
+        run: |
+          tag="ep-$SLUG"
+          title=$(python -c "import json;print(json.load(open('out/$SLUG/episode.json'))['title'])")
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes "Audio version of https://www.rahulraoniar.com/blog/$SLUG/"
+          fi
+          gh release upload "$tag" "out/$SLUG/$SLUG.mp3" "out/$SLUG/$SLUG-transcript.md" --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ matrix.slug }}
+          path: out/${{ matrix.slug }}/episode.json
+          retention-days: 3
+
+  publish:
+    needs: [discover, render]
+    if: always() && needs.discover.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: episode-*
+          path: episodes
+      - name: Name each episode folder by its slug
+        run: |
+          mkdir -p eps
+          for d in episodes/episode-*; do [ -d "$d" ] && mkdir -p "eps/${d#episodes/episode-}" && cp "$d/episode.json" "eps/${d#episodes/episode-}/"; done
+          ls eps
+      - run: python pipeline/publish.py eps
+      - name: Commit manifest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          if git diff --cached --quiet; then echo "manifest unchanged"; exit 0; fi
+          git commit -m "Update manifest"
+          git pull --rebase -q
+          git push
