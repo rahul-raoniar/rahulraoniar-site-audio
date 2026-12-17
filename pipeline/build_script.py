@@ -115,9 +115,16 @@ def build(post):
                 if plain(item):
                     lines.append([current or NARRATOR, plain(item)])
         elif kind == "quote":
+            # a box that opens with a bold label ('**A myth to skip:**', '**Why it matters:**') is the author's note,
+            # shown apart from the dialogue: the Narrator reads it. A plain quote (a text message, a sign) stays
+            # with whoever is speaking.
+            boxed = bool(content) and bool(re.match(r"^\*\*[^*]+:\*\*", content[0].strip())) and \
+                re.match(r"^\*\*([^*]+):\*\*", content[0].strip()).group(1).strip() not in post.characters
+            if boxed:
+                current = None
             for q in content:
                 if plain(q):
-                    lines.append([current or NARRATOR, plain(q)])
+                    lines.append([NARRATOR if boxed else (current or NARRATOR), plain(q)])
         elif kind == "calc":
             lines.append([current or NARRATOR, calc_text(content), "calc"])   # the only words not in the post
         # other callouts ('> [!key]' repeats the story's findings), images and other code blocks are not spoken
