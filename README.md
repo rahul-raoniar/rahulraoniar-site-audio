@@ -68,6 +68,22 @@ curl -sSfLo posts/why-foot-over-bridges-stay-empty.md --create-dirs https://www.
 python pipeline/run_episode.py why-foot-over-bridges-stay-empty posts/why-foot-over-bridges-stay-empty.md out/why-foot-over-bridges-stay-empty
 ```
 
+**On Rahul's Mac** a virtual environment keeps these packages apart (Homebrew ffmpeg; `gh` logged in as the owner):
+
+```bash
+python3 -m venv ~/.venvs/kokoro && ~/.venvs/kokoro/bin/pip install -r requirements.txt
+mkdir -p models/v1.1
+curl -sSfLo models/v1.1/kokoro-v1.0.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx
+curl -sSfLo models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+# long jobs: keep the Mac awake, and -u so the log fills as it goes
+caffeinate -i ~/.venvs/kokoro/bin/python -I -u pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts > out/prerender.log 2>&1
+```
+
+## Checking episodes
+
+- [`tools/check_episodes.py`](tools/check_episodes.py) downloads each release (drafts too, with the owner's login, without publishing them) and checks the files, the text fingerprint, the length, the pace, silences and the word timings.
+- [`tools/sync_probe.py`](tools/sync_probe.py) measures, on a rendered MP3, how far the word highlight is from the voice.
+
 ## manifest.json
 
 The site's player reads this file. There is one entry per post slug:
