@@ -84,8 +84,10 @@ def main():
             tag = "ep-" + slug
             title = json.loads((out / "episode.json").read_text())["title"]
             if gh("release", "view", tag, check=False).returncode:
+                # gh can report an error even when the release was made, so check again rather than trust it
                 gh("release", "create", tag, "--target", "main", "--title", title,
-                   "--notes", f"Audio version of https://www.rahulraoniar.com/blog/{slug}/")
+                   "--notes", f"Audio version of https://www.rahulraoniar.com/blog/{slug}/", check=False)
+                gh("release", "view", tag)
             gh("release", "upload", tag, str(out / f"{slug}.mp3"), str(out / f"{slug}-transcript.md"),
                str(out / "episode.json"), "--clobber")
             gh("release", "edit", tag, "--draft=false", "--target", "main")   # a stale draft goes public too
