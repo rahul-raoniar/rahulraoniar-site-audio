@@ -25,10 +25,14 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL = Path(os.environ.get("KOKORO_MODEL", ROOT / "models" / "kokoro-v1.0.int8.onnx"))
+# kokoro-v1.0.int8.onnx from release model-files-v1.1: the same voices as v1.0, plus a duration output, which gives
+# the time each sound is spoken (exact word timings for the site's read-along). An older export still works: word
+# times are then estimated by word_times()
+MODEL = Path(os.environ.get("KOKORO_MODEL", ROOT / "models" / "v1.1" / "kokoro-v1.0.int8.onnx"))
 VOICES = Path(os.environ.get("KOKORO_VOICES", ROOT / "models" / "voices-v1.0.bin"))
 SR = 24000
 SEED = 7
+MAX_WPM = 172                  # no sentence faster than this, in spoken words a minute (see the synthesis loop)
 
 PAUSE = {                      # seconds, before a clip; +/- jitter
     "sentence": (0.22, 0.06),  # next sentence, same speaker
@@ -58,11 +62,35 @@ def sentences(text):
     return [p for p in out if p.strip()]
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def two_digits(n):
+    return ONES[n] if n < 20 else TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+
+
+def year_words(m):
+    """'1892' -> 'eighteen ninety-two', '1905' -> 'nineteen oh five', '1900' -> 'nineteen hundred', '1990s' ->
+    'nineteen-nineties'. The voice otherwise reads a year as a quantity ('one thousand eight hundred and ...')."""
+    y, plural = int(m.group(1)), bool(m.group(2))
+    hi, lo = divmod(y, 100)
+    if plural and lo % 10 == 0 and lo:
+        tail = two_digits(lo)
+        return two_digits(hi) + "-" + (tail[:-1] + "ies" if tail.endswith("y") else tail + "s")
+    if lo == 0:
+        return two_digits(hi) + (" hundreds" if plural else " hundred")
+    return two_digits(hi) + " " + ("oh " + ONES[lo] if lo < 10 else two_digits(lo)) + ("s" if plural else "")
+
+
 def speakable(text):
     """The same words, written so the voice can say them: dashes, symbols, units, currency. Words are not changed."""
     sys.path.insert(0, str(Path(__file__).parent))
     from build_script import calc_line
     t = text.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'").replace("…", "...")
+    t = re.sub(r"(?<=[A-Za-z]):(?=\d)", " ", t)                    # code names: 'IRC:103' -> 'IRC 103', no pause
+    # years 1100-1999 ('in 1892', 'the 1990s'); not inside codes or decimals, and not before a unit or %
+    t = re.sub(r"(?<![\w.,:/-])(1[1-9]\d\d)(s?)(?![\w.,]\d|\s*%|\(|[-/:]\d|\s?(?:m|km|kg|mm|cm|s|ms|h|kWh|Hz|dB)\b)", year_words, t)
     if re.search(r"[×÷=^√≈±]", t):                           # a formula inside a line: read the symbols out
         t = calc_line(t)
     t = re.sub(r"(?<=\d)\s*[–—]\s*(?=\d)", " to ", t)        # 2–3 -> 2 to 3 (a hyphen, as in IEC 61672-1, stays)
@@ -111,6 +139,46 @@ def speed_for(sentence, base):
     elif len(sentence.split()) <= 3:
         return base - 0.05
     return base
+
+
+def trim_head(x, thresh=0.012, pad=int(0.03 * SR)):
+    """trim(), and how many samples it cut from the start."""
+    loud = np.flatnonzero(np.abs(x) > thresh * max(1e-6, float(np.max(np.abs(x))))) if len(x) else []
+    if not len(loud):
+        return x[:0], 0
+    head = max(0, loud[0] - pad)
+    return x[head: loud[-1] + pad], head
+
+
+def timed_words(timings, tokens, head, length, tts):
+    """Word starts (seconds into the trimmed clip) from the model's sound-by-sound timings. The sounds come in words
+    split by spaces; each written word may become several spoken ones ('1892' is 'eighteen ninety-two'), so each is
+    phonemized alone to count them. If the counts disagree, the spoken words are shared out in proportion."""
+    spoken, cur = [], None
+    for tm in timings:
+        if tm.phoneme == " ":
+            cur = None
+        elif tm.phoneme not in ",.;:!?—…\"'()":
+            if cur is None:
+                cur = tm.start
+                spoken.append(cur)
+    if not spoken:
+        return None
+    counts = []
+    for tok in tokens:
+        try:
+            counts.append(max(1, len(tts.tokenizer.phonemize(speakable(tok), lang="en-gb").split())))
+        except Exception:
+            counts.append(1)
+    total = sum(counts)
+    out, acc = [], 0
+    for c in counts:
+        j = min(len(spoken) - 1, round(acc * len(spoken) / total))
+        out.append(round(max(0.0, min(length, spoken[j] - head / SR)), 2))
+        acc += c
+    for k in range(1, len(out)):                                  # never earlier than the word before
+        out[k] = max(out[k], out[k - 1])
+    return out
 
 
 def trim(x, thresh=0.012, pad=int(0.03 * SR)):
@@ -171,6 +239,23 @@ def word_times(clip, tokens):
     return [round(float(x), 2) for x in out]
 
 
+def say(tts, text, voice, speed):
+    """One sentence: (trimmed clip, (sound timings, samples trimmed from the start) or None)."""
+    make = tts.create_timed if hasattr(tts, "create_timed") else (lambda *a, **k: (*tts.create(*a, **k), None))
+    # kokoro-onnx 0.6.1 fails when its own silence trim leaves a very short input with no audio: try again untrimmed,
+    # then without its pauses after commas
+    for extra in ({}, {"trim": False}, {"trim": False, "sentence_pause": 0, "clause_pause": 0}):
+        try:
+            audio, sr, timings = make(text, voice=voice, speed=round(speed, 2), lang="en-gb", **extra)
+            break
+        except ValueError:
+            if "clause_pause" in extra:
+                raise
+    assert sr == SR, sr
+    clip, head = trim_head(np.asarray(audio, dtype=np.float32))
+    return clip, ((timings, head) if timings and getattr(tts, "has_timings", False) else None)
+
+
 def render_part(args):
     """Render lines [a, b) of the script. Returns the audio and each line's start (seconds into this part)."""
     slug, lines, sections, cast, a, b = args
@@ -207,12 +292,17 @@ def render_part(args):
                 g = gap("sentence", rng)
                 out.append(g)
                 t += len(g)
-            audio, sr = tts.create(speakable(s), voice=v["voice"], speed=round(speed_for(s, float(v["speed"])), 2),
-                                   lang="en-gb")
-            assert sr == SR, sr
-            clip = trim(np.asarray(audio, dtype=np.float32))
+            said, speed = speakable(s), speed_for(s, float(v["speed"]))
+            clip, timing = say(tts, said, v["voice"], speed)
+            # Kokoro hurries through long sentences (a 30-word sentence comes out near 210 words a minute). If one
+            # runs faster than MAX_WPM, say it again, slower, so it matches the pace of the rest
+            n = len(said.split())
+            if n >= 8 and len(clip) and n / (len(clip) / SR) * 60 > MAX_WPM:
+                slower = max(0.75, speed * MAX_WPM / (n / (len(clip) / SR) * 60))
+                clip, timing = say(tts, said, v["voice"], slower)
             if len(lines[i]) < 3:                              # word timings (not for calc lines: their words are not the page's)
-                line_words += [round((t - line_t0) / SR + x, 2) for x in word_times(clip, s.split())]
+                found = timing and timed_words(timing[0], s.split(), timing[1], len(clip) / SR, tts)
+                line_words += [round((t - line_t0) / SR + x, 2) for x in (found or word_times(clip, s.split()))]
             out.append(clip)
             t += len(clip)
         words.append(line_words)
