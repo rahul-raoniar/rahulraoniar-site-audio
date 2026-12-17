@@ -150,32 +150,57 @@ def trim_head(x, thresh=0.012, pad=int(0.03 * SR)):
     return x[head: loud[-1] + pad], head
 
 
+_SKIP = set(" ,.;:!?—…\"'()ˈˌː-")          # spaces, marks, stress and length: not sounds of their own
+
+
 def timed_words(timings, tokens, head, length, tts):
-    """Word starts (seconds into the trimmed clip) from the model's sound-by-sound timings. The sounds come in words
-    split by spaces; each written word may become several spoken ones ('1892' is 'eighteen ninety-two'), so each is
-    phonemized alone to count them. If the counts disagree, the spoken words are shared out in proportion."""
-    spoken, cur = [], None
-    for tm in timings:
-        if tm.phoneme == " ":
-            cur = None
-        elif tm.phoneme not in ",.;:!?—…\"'()":
-            if cur is None:
-                cur = tm.start
-                spoken.append(cur)
-    if not spoken:
+    """Word starts (seconds into the trimmed clip) from the model's sound-by-sound timings.
+
+    Each written word is phonemized alone and the sounds of all of them, run together, are lined up with the sounds
+    the model spoke (difflib, sound by sound). A word starts where its first matched sound was spoken. Matching sounds
+    rather than counting words matters: the model often runs two short words into one ('for a' is spoken 'fəɹə'), and
+    sharing time out by word counts then lit every later word too early. A word with no matched sound (a weak 'a',
+    a symbol) is placed between its neighbours by its length in sounds."""
+    import difflib
+    said = [(tm.phoneme, tm.start) for tm in timings if tm.phoneme not in _SKIP]
+    if not said or not tokens:
         return None
-    counts = []
+    toks, at = [], []
     for tok in tokens:
         try:
-            counts.append(max(1, len(tts.tokenizer.phonemize(speakable(tok), lang="en-gb").split())))
+            ph = tts.tokenizer.phonemize(speakable(tok), lang="en-gb")
         except Exception:
-            counts.append(1)
-    total = sum(counts)
-    out, acc = [], 0
-    for c in counts:
-        j = min(len(spoken) - 1, round(acc * len(spoken) / total))
-        out.append(round(max(0.0, min(length, spoken[j] - head / SR)), 2))
-        acc += c
+            ph = ""
+        ph = "".join(c for c in ph if c not in _SKIP) or "?"
+        at.append(sum(len(x) for x in toks))
+        toks.append(ph)
+    a, b = "".join(toks), "".join(p for p, _ in said)
+    where = {}                                                   # sound i of the written words -> sound j spoken
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            where[blk.a + k] = blk.b + k
+    starts = [None] * len(tokens)
+    for n, (i0, ph) in enumerate(zip(at, toks)):
+        hit = next((i for i in range(i0, i0 + len(ph)) if i in where), None)
+        if hit is not None:
+            j = where[hit] - (hit - i0)                         # back up to where the word's first sound would be
+            starts[n] = said[max(0, min(len(said) - 1, j))][1]
+    # words with no match: between the neighbours that have one, by length in sounds
+    known = [n for n, x in enumerate(starts) if x is not None]
+    if not known:
+        return None
+    end = said[-1][1]
+    for n in range(len(tokens)):
+        if starts[n] is not None:
+            continue
+        lo = max([k for k in known if k < n], default=None)
+        hi = min([k for k in known if k > n], default=None)
+        t0 = starts[lo] if lo is not None else said[0][1]
+        t1 = starts[hi] if hi is not None else end
+        i_lo = at[lo] if lo is not None else 0
+        i_hi = at[hi] if hi is not None else len(a)
+        starts[n] = t0 + (t1 - t0) * (at[n] - i_lo) / max(1, i_hi - i_lo)
+    out = [round(max(0.0, min(length, x - head / SR)), 2) for x in starts]
     for k in range(1, len(out)):                                  # never earlier than the word before
         out[k] = max(out[k], out[k - 1])
     return out
