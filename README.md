@@ -1,0 +1,55 @@
+# rahulraoniar-site-audio
+
+Audio versions of the story posts on [rahulraoniar.com](https://www.rahulraoniar.com/blog/). Each character speaks their own lines in a distinct stock British voice ([Kokoro](https://github.com/thewh1teagle/kokoro-onnx), Apache-2.0), and a narrator reads the rest. The audio says the post word for word.
+
+The site's Listen player reads [`manifest.json`](manifest.json). The MP3s and transcripts are release assets here (tag `ep-<slug>`). No audio is committed to the repo.
+
+## How it runs
+
+The GitHub Action [`audio`](.github/workflows/audio.yml) runs every day at 06:45 IST. Posts go live at 06:00 IST.
+
+1. **discover**: reads the list of published story posts from the live site (`/audio-src/index.json`). It picks posts with no episode yet, or whose source changed since they were voiced.
+2. **render**: runs one job per post. Each job fetches the post from the site and runs `run_episode.py`:
+   - `build_script.py` turns the post into a script: who says which line.
+   - `verify.py` checks the script against the post. If any check fails, the job stops and nothing is published. It checks that:
+     - every line of the post is spoken;
+     - every character line is spoken by that character;
+     - no word is added;
+     - every number in a calculation is kept.
+   - `render.py` speaks the script sentence by sentence, with pacing and pauses. Long posts render as two halves in parallel.
+   - `mix.py` makes the final MP3 (mono, 24 kHz, 64 kbps), the waveform and the speaker turns.
+
+   The MP3 and the transcript are then uploaded to the release `ep-<slug>`.
+3. **publish**: adds the new episodes to `manifest.json` and commits it. The site picks it up on its next build.
+
+**No secrets are needed.** Posts come from the public website, and releases and commits use the built-in `GITHUB_TOKEN`. Upcoming posts are never voiced: the site only lists posts that are already live, and `discover.py` checks the 06:00 IST rule again.
+
+## Voices
+
+All voices and speeds are in [`voices.yaml`](voices.yaml): a default narrator, voice pools by gender and age, and an entry for each post. A character missing from `voices.yaml` gets an unused British voice, and the job log shows a `WARNING` so the voice can be set.
+
+## Run by hand
+
+**From GitHub:** go to **Actions → audio → Run workflow**. Leave the slug empty to voice every new or changed post. Give a slug to voice one post. Tick **force** to re-render an unchanged post.
+
+**On your own computer**, you need Python 3.12 and ffmpeg, plus the two model files from the [model-files-v1.0 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), placed in `models/`. Then run:
+
+```bash
+pip install -r requirements.txt
+curl -sSfLo posts/why-foot-over-bridges-stay-empty.md --create-dirs https://www.rahulraoniar.com/audio-src/why-foot-over-bridges-stay-empty.md
+python pipeline/run_episode.py why-foot-over-bridges-stay-empty posts/why-foot-over-bridges-stay-empty.md out/why-foot-over-bridges-stay-empty
+```
+
+## manifest.json
+
+The site's player reads this file. There is one entry per post slug:
+
+| Field | Meaning |
+|---|---|
+| `mp3_url`, `transcript_url` | Release asset links |
+| `duration` | Length in seconds |
+| `source_sha` | SHA-256 of the post's `.md` file. If the post changes, the site hides the player until it is voiced again |
+| `cast` | The narrator first, then the characters in the order they first speak |
+| `bars` | About 100 `[height 0–1, cast index]` pairs for the waveform |
+| `turns` | `[start seconds, cast index]` each time the speaker changes |
+| `lines` | `[start seconds, first words, word steps]` for each line, for the site's read-along: the first words find the paragraph (`#calc` marks a worked sum) and the steps (centiseconds between word starts) light each word as it is said |
