@@ -35,6 +35,18 @@ python pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts --dry-run  # only
 
 This needs ffmpeg, the model files in `models/`, and `gh` logged in on the Mac. Nothing secret is stored in this repo.
 
+### Long posts are voiced on the Mac
+
+A post with more than 5,000 spoken words (about 36 minutes of audio; [`long_post.py`](pipeline/long_post.py)) took 50–75 minutes on a GitHub runner, too close to the 90-minute limit. The workflow skips such posts and leaves a **"Voice on the Mac"** warning on the run naming each one. A locked draft that already matches the live post is still published as usual, and a stale draft of a long post stays locked rather than being deleted.
+
+On the Mac, [`mac_publish.py`](pipeline/mac_publish.py) voices them from the text live on the site, uploads them to their public release, and pushes `manifest.json`:
+
+```bash
+python pipeline/mac_publish.py --dry-run     # list published long posts that need voicing
+python pipeline/mac_publish.py               # voice and publish them
+python pipeline/mac_publish.py SLUG --force  # one post, even if unchanged
+```
+
 **No secrets are needed.** Posts come from the public website, and releases and commits use the built-in `GITHUB_TOKEN`. Upcoming posts are never voiced: the site only lists posts that are already live, and `discover.py` checks the 06:00 IST rule again.
 
 ## Voices

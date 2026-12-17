@@ -68,6 +68,13 @@ jobs:
         run: |
           mkdir -p posts
           curl -sSfL -o "posts/$SLUG.md" "https://www.rahulraoniar.com/audio-src/$SLUG.md"
+      # Long posts (more than pipeline/long_post.py's LONG_WORDS spoken words) ran close to the 90-minute limit
+      # here, so they are voiced on Rahul's Mac: prerender.py for upcoming posts, mac_publish.py for published ones.
+      - name: Long post? Voiced on the Mac
+        id: long
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: python pipeline/long_post.py "posts/$SLUG.md"
       # An upcoming post may already be voiced (pipeline/prerender.py, run on Rahul's Mac) and waiting as a draft
       # release, which only the repo owner can see. If it was made from exactly the post now live, publish it as is.
       - name: Use the locked draft, if it matches the live post
@@ -88,34 +95,46 @@ jobs:
               echo "$SLUG: published the draft voiced in advance"
               exit 0
             fi
+            if [ "${{ steps.long.outputs.long }}" = "true" ]; then
+              echo "::warning title=Voice on the Mac::$SLUG changed after its draft was voiced and is too long for Actions. The draft stays locked. On the Mac: python pipeline/mac_publish.py $SLUG"
+              echo "used=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "$SLUG: the post changed after its draft was voiced, voicing it again"
             gh release delete "$tag" --yes
           fi
           echo "used=false" >> "$GITHUB_OUTPUT"
-      - if: steps.draft.outputs.used != 'true'
+      - name: Leave a long post for the Mac
+        if: steps.draft.outputs.used != 'true' && steps.long.outputs.long == 'true'
+        env:
+          SLUG: ${{ matrix.slug }}
+          WORDS: ${{ steps.long.outputs.words }}
+        run: |
+          echo "::warning title=Voice on the Mac::$SLUG has $WORDS spoken words, too long for Actions. On the Mac: python pipeline/mac_publish.py $SLUG"
+      - if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true'
         run: pip install -q -r requirements.txt
-      - if: steps.draft.outputs.used != 'true'
+      - if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Kokoro model files
-        if: steps.draft.outputs.used != 'true'
+        if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true'
         id: models
         uses: actions/cache@v4
         with:
           path: models
           key: kokoro-model-files-v1.1-int8
       # v1.1 export of the v1.0 model: same voices, plus the duration output that gives exact word timings
-      - if: steps.draft.outputs.used != 'true' && steps.models.outputs.cache-hit != 'true'
+      - if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true' && steps.models.outputs.cache-hit != 'true'
         run: |
           mkdir -p models/v1.1
           curl -sSfL -o models/v1.1/kokoro-v1.0.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx
           curl -sSfL -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
       - name: Script, verify, render, mix
-        if: steps.draft.outputs.used != 'true'
+        if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true'
         env:
           SLUG: ${{ matrix.slug }}
         run: python pipeline/run_episode.py "$SLUG" "posts/$SLUG.md" "out/$SLUG"
       - name: Release the MP3 and transcript
-        if: steps.draft.outputs.used != 'true'
+        if: steps.draft.outputs.used != 'true' && steps.long.outputs.long != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SLUG: ${{ matrix.slug }}
@@ -131,6 +150,7 @@ jobs:
           name: episode-${{ matrix.slug }}
           path: out/${{ matrix.slug }}/episode.json
           retention-days: 3
+          if-no-files-found: ignore
 
   publish:
     needs: [discover, render]
