@@ -299,3 +299,8 @@ posts:
     characters:
       "Grace": {voice: bf_isabella, speed: 1.00}   # female, 46
       "Lars-Erik": {voice: bm_lewis, speed: 0.95}   # male, 68
+  critical-gap-gap-acceptance:   # upcoming 2027-05-18
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Rocío": {voice: bf_isabella, speed: 1.00}   # female, 41
+      "Bartek": {voice: bm_lewis, speed: 0.95}   # male, 68
