@@ -83,6 +83,15 @@ def year_words(m):
     return two_digits(hi) + " " + ("oh " + ONES[lo] if lo < 10 else two_digits(lo)) + ("s" if plural else "")
 
 
+# Initialisms said letter by letter. The phonemizer spells them inside a sentence but reads them as a word
+# before a comma or full stop ('ADT,' -> 'at', 'NYC.' -> 'nick'), so they are written 'A-D-T', which it always spells.
+SPELL = set("""AADT ABS ADA ADR ADT AI AIC AIS AUC BC BMJ BPR BRT CAG CCTV CDC CEO CIE CMF CNN CSE CSMT DC DOT EB EEA EPA EU
+EVT FHWA FIA GCS GDP GEV GHSA GM GPS GST GTFS HCM HK HSM IBM IDD IEC IIHS IIIT IIT IPO IRC ISO ISS ITDP ITE KTH LA LED
+LGBTQ LOS LTA LTN MIT MP MRT MUTCD NBER NCHRP NCR NDMC NH NHAI NHTSA NPR NSW NTSB NYC NZ NZTA OECD PCU PET PIB PM PMGSY
+PTI RAC RAF RNIB RTA SD SPF SUV TRB TRL TRRL TTC TV UAE UC UCLA UK UN UNEP US USA USDOT UWE VTI WHO WNYC""".split())
+SPELL_RE = re.compile(r"(?<![\w-])(" + "|".join(sorted(SPELL, key=len, reverse=True)) + r")(?=(?:'s|s)?(?![\w-]))")
+
+
 def speakable(text):
     """The same words, written so the voice can say them: dashes, symbols, units, currency. Words are not changed."""
     sys.path.insert(0, str(Path(__file__).parent))
@@ -107,6 +116,7 @@ def speakable(text):
                        ("min", "minutes"), ("h", "hours"), ("kWh", "kilowatt hours"), ("Hz", "hertz")):
         t = re.sub(r"(?<=\d) " + unit + r"\b(?![-/])", " " + word, t)        # '17.5 m' -> '17.5 metres'
     t = t.replace("²", " squared").replace("³", " cubed").replace("&", " and ")
+    t = SPELL_RE.sub(lambda m: "-".join(m.group(1)), t)                 # ADT -> A-D-T (see SPELL)
     for g, w in GREEK.items():
         t = t.replace(g, " " + w + " ")
     return re.sub(r"\s+", " ", t).strip()

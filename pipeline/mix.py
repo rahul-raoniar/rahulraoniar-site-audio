@@ -3,6 +3,7 @@
     python pipeline/mix.py out/<slug>/episode.wav out/<slug>/<slug>.mp3
 """
 import json
+import os
 import subprocess
 import sys
 import wave
@@ -11,12 +12,17 @@ from pathlib import Path
 import numpy as np
 
 CHAIN = "highpass=f=70,aecho=0.85:0.6:18:0.06,loudnorm=I=-16:TP=-1.5:LRA=11"
+# Per run, without changing the defaults: MIX_ECHO=0 drops the small echo, MIX_BITRATE=96k sets the MP3 rate.
+# (Owner's choice on 18 Dec 2026 for the Empirical Bayes post: full model, no echo, 96k.)
+if os.environ.get("MIX_ECHO") == "0":
+    CHAIN = CHAIN.replace("aecho=0.85:0.6:18:0.06,", "")
+BITRATE = os.environ.get("MIX_BITRATE", "64k")
 BARS = 100
 
 
 def mix(wav, mp3, title=None):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", CHAIN, "-ac", "1", "-ar", "24000",
-           "-codec:a", "libmp3lame", "-b:a", "64k"]
+           "-codec:a", "libmp3lame", "-b:a", BITRATE]
     if title:
         cmd += ["-metadata", f"title={title}", "-metadata", "artist=Rahul Raoniar"]
     subprocess.run(cmd + [str(mp3)], check=True)
