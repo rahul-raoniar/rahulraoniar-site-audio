@@ -289,3 +289,13 @@ posts:
     characters:
       "Kwabena": {voice: bm_lewis, speed: 0.95}   # male, 63
       "Marisol": {voice: bf_isabella, speed: 1.00}   # female, 45 (est.)
+  extreme-heat-traffic-deaths:   # upcoming 2027-05-11
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Tomás": {voice: bm_george, speed: 1.00}   # male, 39
+      "Nkechi": {voice: bf_isabella, speed: 1.00}   # female, 54
+  level-of-service-history:   # upcoming 2027-05-15
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Grace": {voice: bf_isabella, speed: 1.00}   # female, 46
+      "Lars-Erik": {voice: bm_lewis, speed: 0.95}   # male, 68
