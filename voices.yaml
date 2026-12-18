@@ -304,3 +304,8 @@ posts:
     characters:
       "Rocío": {voice: bf_isabella, speed: 1.00}   # female, 41
       "Bartek": {voice: bm_lewis, speed: 0.95}   # male, 68
+  moving-observer-method:   # upcoming 2027-05-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ifeoma": {voice: bf_emma, speed: 0.95}   # female, 66
+      "Valeria": {voice: bf_isabella, speed: 1.00}   # female, 37
