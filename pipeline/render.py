@@ -80,7 +80,8 @@ def year_words(m):
         return two_digits(hi) + "-" + (tail[:-1] + "ies" if tail.endswith("y") else tail + "s")
     if lo == 0:
         return two_digits(hi) + (" hundreds" if plural else " hundred")
-    return two_digits(hi) + " " + ("oh " + ONES[lo] if lo < 10 else two_digits(lo)) + ("s" if plural else "")
+    # joined with hyphens: written as separate words, the voice pauses in the middle of a year ('eighteen ... forty-one')
+    return (two_digits(hi) + "-" + ("oh-" + ONES[lo] if lo < 10 else two_digits(lo)) + ("s" if plural else "")).replace(" ", "-")
 
 
 # Initialisms said letter by letter. The phonemizer spells them inside a sentence but reads them as a word
