@@ -25,10 +25,10 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-# kokoro-v1.0.int8.onnx from release model-files-v1.1: the same voices as v1.0, plus a duration output, which gives
+# kokoro-v1.0.onnx (full precision; setting D, the default since 19 Dec 2026) from release model-files-v1.1: the same voices as v1.0, plus a duration output, which gives
 # the time each sound is spoken (exact word timings for the site's read-along). An older export still works: word
 # times are then estimated by word_times()
-MODEL = Path(os.environ.get("KOKORO_MODEL", ROOT / "models" / "v1.1" / "kokoro-v1.0.int8.onnx"))
+MODEL = Path(os.environ.get("KOKORO_MODEL", ROOT / "models" / "v1.1" / "kokoro-v1.0.onnx"))
 VOICES = Path(os.environ.get("KOKORO_VOICES", ROOT / "models" / "voices-v1.0.bin"))
 SR = 24000
 SEED = 7

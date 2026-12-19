@@ -17,7 +17,7 @@ The GitHub Action [`audio`](.github/workflows/audio.yml) runs every day at 06:45
      - no word is added;
      - every number in a calculation is kept.
    - `render.py` speaks the script sentence by sentence, with pacing and pauses. Long posts render as two halves in parallel.
-   - `mix.py` makes the final MP3 (mono, 24 kHz, 64 kbps), the waveform and the speaker turns.
+   - `mix.py` makes the final MP3 (mono, 24 kHz, 96 kbps, no echo), the waveform and the speaker turns.
 
    The MP3 and the transcript are then uploaded to the release `ep-<slug>`.
 3. **publish**: adds the new episodes to `manifest.json` and commits it. The site picks it up on its next build.
@@ -59,7 +59,7 @@ All voices and speeds are in [`voices.yaml`](voices.yaml): a default narrator, v
 
 **On your own computer**, you need Python 3.12 and ffmpeg, plus two model files:
 
-- `models/v1.1/kokoro-v1.0.int8.onnx` from the [model-files-v1.1 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1). This export reports when each sound is spoken, which gives exact word timings.
+- `models/v1.1/kokoro-v1.0.onnx` (the full-precision model, setting D since 19 Dec 2026) from the [model-files-v1.1 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1). This export reports when each sound is spoken, which gives exact word timings.
 - `models/voices-v1.0.bin` from [model-files-v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Then run:
 
 ```bash
@@ -73,7 +73,7 @@ python pipeline/run_episode.py why-foot-over-bridges-stay-empty posts/why-foot-o
 ```bash
 python3 -m venv ~/.venvs/kokoro && ~/.venvs/kokoro/bin/pip install -r requirements.txt
 mkdir -p models/v1.1
-curl -sSfLo models/v1.1/kokoro-v1.0.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx
+curl -sSfLo models/v1.1/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
 curl -sSfLo models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 # long jobs: keep the Mac awake, and -u so the log fills as it goes
 caffeinate -i ~/.venvs/kokoro/bin/python -I -u pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts > out/prerender.log 2>&1

@@ -1,4 +1,4 @@
-"""Final mix: the approved ffmpeg chain, mono 24 kHz 64 kbps MP3, plus the waveform the site's player draws.
+"""Final mix: the approved ffmpeg chain, mono 24 kHz 96 kbps MP3, plus the waveform the site's player draws.
 
     python pipeline/mix.py out/<slug>/episode.wav out/<slug>/<slug>.mp3
 """
@@ -11,12 +11,12 @@ from pathlib import Path
 
 import numpy as np
 
-CHAIN = "highpass=f=70,aecho=0.85:0.6:18:0.06,loudnorm=I=-16:TP=-1.5:LRA=11"
-# Per run, without changing the defaults: MIX_ECHO=0 drops the small echo, MIX_BITRATE=96k sets the MP3 rate.
-# (Owner's choice on 18 Dec 2026 for the Empirical Bayes post: full model, no echo, 96k.)
-if os.environ.get("MIX_ECHO") == "0":
-    CHAIN = CHAIN.replace("aecho=0.85:0.6:18:0.06,", "")
-BITRATE = os.environ.get("MIX_BITRATE", "64k")
+# Setting D, the default since 19 Dec 2026 (owner's choice): full model (render.py), no echo, 96 kbps.
+CHAIN = "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11"
+# Per run only: MIX_ECHO=1 adds back the old small echo, MIX_BITRATE sets another MP3 rate (old setting: 64k).
+if os.environ.get("MIX_ECHO") == "1":
+    CHAIN = CHAIN.replace("highpass=f=70,", "highpass=f=70,aecho=0.85:0.6:18:0.06,")
+BITRATE = os.environ.get("MIX_BITRATE", "96k")
 BARS = 100
 
 
