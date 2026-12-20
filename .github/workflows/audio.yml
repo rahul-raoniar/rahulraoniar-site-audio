@@ -176,8 +176,8 @@ jobs:
       # rebase. Instead: start from the latest main, add these episodes, push; if someone pushed first, again.
       - name: Update and push manifest.json
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Rahul Raoniar"
+          git config user.email "26122609+rahul-raoniar@users.noreply.github.com"
           for try in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python pipeline/publish.py eps
