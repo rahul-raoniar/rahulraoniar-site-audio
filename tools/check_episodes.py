@@ -2,7 +2,7 @@
 
     python tools/check_episodes.py ~/Desktop/rahulraoniar-site/posts /tmp/epcheck [SLUG ...]
 
-Run it from this repo with the venv (see README). Prints one row per episode and "N episodes checked, M with problems".
+Run it from this repo with the kokoro venv. Prints one row per episode and "N episodes checked, M with problems".
 A "silence of 2.0 s" right at the limit can be a natural scene break: listen before re-rendering.
 
 Downloads episode.json and the MP3 of each ep-<slug> release with the owner's gh login (drafts stay drafts), then:
