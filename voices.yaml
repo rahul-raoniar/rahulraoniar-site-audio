@@ -192,6 +192,11 @@ posts:
     characters:
       "Matías": {voice: bm_lewis, speed: 0.95}   # male, 58
       "Akinyi": {voice: bf_isabella, speed: 1.00}   # female, 46
+  honk-more-wait-more:   # upcoming 2027-02-13
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Arvid": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Nkechi": {voice: bf_isabella, speed: 1.00}   # female, 39
   suvs-and-pedestrians:   # upcoming 2027-02-13
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
