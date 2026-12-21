@@ -203,6 +203,11 @@ posts:
       "Henrik": {voice: bm_lewis, speed: 0.95}   # male, 63
       "Chioma": {voice: bf_isabella, speed: 1.00}   # female, 38
       "Teo": {voice: bm_daniel, speed: 1.04}   # male, 30 (est.)
+  typeface-war:   # upcoming 2027-02-16
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Rosa": {voice: bf_isabella, speed: 1.00}   # female, 46
+      "Saoirse": {voice: bf_emma, speed: 0.95}   # female, 57
   braess-paradox:   # upcoming 2027-02-16
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
