@@ -319,3 +319,28 @@ posts:
     characters:
       "Ifeoma": {voice: bf_emma, speed: 0.95}   # female, 66
       "Valeria": {voice: bf_isabella, speed: 1.00}   # female, 37
+  zipper-merge:   # upcoming 2027-02-20
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Tomasz": {voice: bm_lewis, speed: 0.95}   # male, 61
+      "Mariam": {voice: bf_isabella, speed: 1.00}   # female, 44
+  evs-non-exhaust-emissions:   # upcoming 2027-02-23
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Farida": {voice: bf_isabella, speed: 1.00}   # female, 52
+      "Joaquín": {voice: bm_george, speed: 1.00}   # male, 38
+  erlang-toll-queue:   # upcoming 2027-02-27
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Kwabena": {voice: bm_george, speed: 1.00}   # male, 50
+      "Pilar": {voice: bf_isabella, speed: 1.00}   # female, 44
+  pcu-passenger-car-unit:   # upcoming 2027-03-02
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Hà": {voice: bf_isabella, speed: 1.00}   # female, 47
+      "Thabo": {voice: bm_george, speed: 1.00}   # male, 41
+  pontevedra-car-free-centre:   # upcoming 2027-03-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Mehmet": {voice: bm_george, speed: 1.00}   # male, 52
+      "Wanjiru": {voice: bf_isabella, speed: 1.00}   # female, 41
