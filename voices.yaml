@@ -364,3 +364,24 @@ posts:
     characters:
       "Leila": {voice: bf_isabella, speed: 1.00}   # female, 37
       "Henrik": {voice: bm_lewis, speed: 0.95}   # male, 58
+  poisson-horse-kicks:   # upcoming 2027-06-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Marisol": {voice: bf_isabella, speed: 1.00}   # female, 46
+      "Kofi": {voice: bm_daniel, speed: 1.04}   # male, 34
+  self-driving-crash-data:   # upcoming 2027-06-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Yuki": {voice: bf_isabella, speed: 1.00}   # female, 41
+      "Viliami": {voice: bm_lewis, speed: 0.95}   # male, 57
+  helsinki-oslo-zero-pedestrian-deaths:   # upcoming 2027-06-29
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Dilnoza": {voice: bf_isabella, speed: 1.00}   # female, 41
+      "Aroha": {voice: bf_emma, speed: 0.95}   # female, 56
+      "Kwabena": {voice: bm_george, speed: 1.00}   # male, 45 (est.)
+      "Fenna": {voice: bf_lily, speed: 1.00}   # female, 35 (est.)
+      "Pilar": {voice: bf_alice, speed: 0.92}   # female, 70 (est.)
+      "Caller": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
+      "Tomasina": {voice: bf_lily, speed: 1.04}   # female, 30 (est.)
+      "Selvi": {voice: bf_alice, speed: 1.00}   # female, 38 (est.)
