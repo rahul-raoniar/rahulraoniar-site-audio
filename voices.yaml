@@ -344,3 +344,23 @@ posts:
     characters:
       "Mehmet": {voice: bm_george, speed: 1.00}   # male, 52
       "Wanjiru": {voice: bf_isabella, speed: 1.00}   # female, 41
+  california-bearing-ratio-cbr-test:   # upcoming 2027-05-25
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Daniela": {voice: bf_isabella, speed: 1.00}   # female, 38
+      "Wanjiru": {voice: bf_emma, speed: 0.95}   # female, 63
+  price-of-a-life:   # upcoming 2027-05-29
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Mariam": {voice: bf_isabella, speed: 1.00}   # female, 44
+      "Hiroshi": {voice: bm_lewis, speed: 0.95}   # male, 63
+  ride-hailing-congestion:   # upcoming 2027-06-01
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Esperanza": {voice: bf_isabella, speed: 1.00}   # female, 52
+      "Dewi": {voice: bf_alice, speed: 1.00}   # female, 38
+  e-scooter-head-injuries:   # upcoming 2027-06-19
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Leila": {voice: bf_isabella, speed: 1.00}   # female, 37
+      "Henrik": {voice: bm_lewis, speed: 0.95}   # male, 58
