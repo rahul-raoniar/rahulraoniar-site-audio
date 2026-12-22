@@ -369,7 +369,7 @@ posts:
     characters:
       "Marisol": {voice: bf_isabella, speed: 1.00}   # female, 46
       "Kofi": {voice: bm_daniel, speed: 1.04}   # male, 34
-  self-driving-crash-data:   # upcoming 2027-01-02
+  self-driving-crash-data:   # upcoming 2026-12-26
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Yuki": {voice: bf_isabella, speed: 1.00}   # female, 41
@@ -385,7 +385,7 @@ posts:
       "Caller": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
       "Tomasina": {voice: bf_lily, speed: 1.04}   # female, 30 (est.)
       "Selvi": {voice: bf_alice, speed: 1.00}   # female, 38 (est.)
-  phone-lab-on-device-ai:   # upcoming 2026-12-26
+  phone-lab-on-device-ai:   # upcoming 2027-01-02
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Soledad": {voice: bf_isabella, speed: 1.00}   # female, 36
