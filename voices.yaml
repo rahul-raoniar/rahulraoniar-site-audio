@@ -127,7 +127,7 @@ posts:
     characters:
       "Nanami": {voice: bf_emma, speed: 0.95}   # female, 55 (est.)
       "Kino": {voice: bm_george, speed: 1.00}   # male, 45 (est.)
-  bpr-curve:   # upcoming 2026-12-29
+  bpr-curve:   # upcoming 2027-02-20
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Halina": {voice: bf_emma, speed: 0.95}   # female, 63
@@ -157,12 +157,12 @@ posts:
     characters:
       "Bodil": {voice: bf_emma, speed: 0.92}   # female, 71
       "Imani": {voice: bf_isabella, speed: 1.00}   # female, 46
-  congestion-pricing-politics:   # upcoming 2027-01-30
+  congestion-pricing-politics:   # upcoming 2027-02-02
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Anwar": {voice: bm_lewis, speed: 0.95}   # male, 61
       "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 44
-  autonomous-vehicles-induced-demand:   # upcoming 2027-01-26
+  autonomous-vehicles-induced-demand:   # upcoming 2027-01-30
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Sigrid": {voice: bf_emma, speed: 0.95}   # female, 58
@@ -197,7 +197,7 @@ posts:
     characters:
       "Arvid": {voice: bm_lewis, speed: 0.95}   # male, 61
       "Nkechi": {voice: bf_isabella, speed: 1.00}   # female, 39
-  suvs-and-pedestrians:   # upcoming 2027-01-05
+  suvs-and-pedestrians:   # upcoming 2027-01-12
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Henrik": {voice: bm_lewis, speed: 0.95}   # male, 63
@@ -213,7 +213,7 @@ posts:
     characters:
       "Mikko": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
       "Adaeze": {voice: bf_isabella, speed: 1.00}   # female, 40 (est.)
-  risk-compensation:   # upcoming 2027-02-20
+  risk-compensation:   # upcoming 2027-01-05
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Kojo": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
@@ -224,7 +224,7 @@ posts:
     characters:
       "Tomás": {voice: bm_lewis, speed: 0.95}   # male, 63
       "Mei Lin": {voice: bf_isabella, speed: 1.00}   # female, 35 (est.)
-  30-kmh-cities:   # upcoming 2027-01-16
+  30-kmh-cities:   # upcoming 2027-01-23
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Gareth": {voice: bm_lewis, speed: 0.95}   # male, 61
@@ -299,7 +299,7 @@ posts:
     characters:
       "Kwabena": {voice: bm_lewis, speed: 0.95}   # male, 63
       "Marisol": {voice: bf_isabella, speed: 1.00}   # female, 45 (est.)
-  extreme-heat-traffic-deaths:   # upcoming 2027-01-12
+  extreme-heat-traffic-deaths:   # upcoming 2027-01-19
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Tomás": {voice: bm_george, speed: 1.00}   # male, 39
@@ -324,7 +324,7 @@ posts:
     characters:
       "Tomasz": {voice: bm_lewis, speed: 0.95}   # male, 61
       "Mariam": {voice: bf_isabella, speed: 1.00}   # female, 44
-  evs-non-exhaust-emissions:   # upcoming 2027-02-02
+  evs-non-exhaust-emissions:   # upcoming 2027-01-09
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Farida": {voice: bf_isabella, speed: 1.00}   # female, 52
@@ -349,7 +349,7 @@ posts:
     characters:
       "Daniela": {voice: bf_isabella, speed: 1.00}   # female, 38
       "Wanjiru": {voice: bf_emma, speed: 0.95}   # female, 63
-  price-of-a-life:   # upcoming 2027-01-23
+  price-of-a-life:   # upcoming 2027-01-26
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Mariam": {voice: bf_isabella, speed: 1.00}   # female, 44
@@ -359,7 +359,7 @@ posts:
     characters:
       "Esperanza": {voice: bf_isabella, speed: 1.00}   # female, 52
       "Dewi": {voice: bf_alice, speed: 1.00}   # female, 38
-  e-scooter-head-injuries:   # upcoming 2027-01-19
+  e-scooter-head-injuries:   # upcoming 2026-12-29
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Leila": {voice: bf_isabella, speed: 1.00}   # female, 37
@@ -374,7 +374,7 @@ posts:
     characters:
       "Yuki": {voice: bf_isabella, speed: 1.00}   # female, 41
       "Viliami": {voice: bm_lewis, speed: 0.95}   # male, 57
-  helsinki-oslo-zero-pedestrian-deaths:   # upcoming 2027-01-09
+  helsinki-oslo-zero-pedestrian-deaths:   # upcoming 2027-01-16
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Dilnoza": {voice: bf_isabella, speed: 1.00}   # female, 41
