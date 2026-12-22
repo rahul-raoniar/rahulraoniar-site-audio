@@ -122,7 +122,7 @@ posts:
     characters:
       "Lucía": {voice: bf_isabella, speed: 1.00}   # female, 52
       "Tomasz": {voice: bm_george, speed: 1.00}   # male, 35 (est.)
-  day-samoa-switched-sides:   # upcoming 2026-12-26
+  day-samoa-switched-sides:   # upcoming 2027-06-05
     narrator: {voice: bm_fable, speed: 1.00}
     characters:
       "Nanami": {voice: bf_emma, speed: 0.95}   # female, 55 (est.)
@@ -385,3 +385,8 @@ posts:
       "Caller": {voice: bm_lewis, speed: 0.95}   # male, 55 (est.)
       "Tomasina": {voice: bf_lily, speed: 1.04}   # female, 30 (est.)
       "Selvi": {voice: bf_alice, speed: 1.00}   # female, 38 (est.)
+  phone-lab-on-device-ai:   # upcoming 2026-12-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Soledad": {voice: bf_isabella, speed: 1.00}   # female, 36
+      "Tormod": {voice: bm_lewis, speed: 0.95}   # male, 61
