@@ -446,3 +446,8 @@ posts:
     characters:
       "Cuthbert": {voice: bm_lewis, speed: 0.95}
       "Oyuna": {voice: bf_alice, speed: 1.00}
+  the-hole-that-kills:   # upcoming 2027-07-31
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Baltazar": {voice: bm_lewis, speed: 0.95}
+      "Selam": {voice: bf_isabella, speed: 1.00}
