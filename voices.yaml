@@ -441,3 +441,8 @@ posts:
     characters:
       "Tevita": {voice: bm_george, speed: 1.00}
       "Lucía": {voice: bf_isabella, speed: 1.00}
+  strange-calendar-of-road-deaths:   # upcoming 2027-07-27
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Cuthbert": {voice: bm_lewis, speed: 0.95}
+      "Oyuna": {voice: bf_alice, speed: 1.00}
