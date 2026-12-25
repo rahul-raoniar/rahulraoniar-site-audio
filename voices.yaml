@@ -405,3 +405,8 @@ posts:
     characters:
       "Farida": {voice: bf_isabella, speed: 1.00}   # female, 44
       "Sione": {voice: bm_george, speed: 1.00}   # male, 38
+  crash-hotspots-explained:   # upcoming 2027-07-06
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Milica": {voice: bf_isabella, speed: 1.00}   # female, 47
+      "Rustam": {voice: bm_george, speed: 1.00}   # male, 35
