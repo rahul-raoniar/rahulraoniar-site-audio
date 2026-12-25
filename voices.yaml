@@ -410,3 +410,10 @@ posts:
     characters:
       "Milica": {voice: bf_isabella, speed: 1.00}   # female, 47
       "Rustam": {voice: bm_george, speed: 1.00}   # male, 35
+  why-buses-come-in-threes:   # upcoming 2027-07-10
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Ludmila": {voice: bf_emma, speed: 0.95}   # female, 58
+      "Nilo": {voice: bm_george, speed: 1.00}   # male, 39
+      "The driver": {voice: bm_lewis, speed: 0.95}   # minor speaker
+      "The man with the cello": {voice: bm_daniel, speed: 1.04}   # minor speaker
