@@ -400,3 +400,8 @@ posts:
     characters:
       "Joaquín": {voice: bm_lewis, speed: 0.95}   # male, 56
       "Aiko": {voice: bf_isabella, speed: 1.00}   # female, 43
+  navigation-apps-cut-through:   # upcoming 2027-07-03
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Farida": {voice: bf_isabella, speed: 1.00}   # female, 44
+      "Sione": {voice: bm_george, speed: 1.00}   # male, 38
