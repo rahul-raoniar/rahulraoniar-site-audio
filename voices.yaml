@@ -431,3 +431,8 @@ posts:
       "Ngaire": {voice: bf_emma, speed: 0.95}
       "A voice from the grass": {voice: bf_emma, speed: 0.95}   # Ngaire before she is seen
       "The sergeant": {voice: bf_isabella, speed: 1.00}   # minor speaker
+  stop-the-child-murder:   # upcoming 2027-07-20
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Besnik": {voice: bm_george, speed: 1.00}
+      "Aoife": {voice: bf_emma, speed: 0.95}
