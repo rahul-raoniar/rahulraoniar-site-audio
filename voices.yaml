@@ -390,3 +390,13 @@ posts:
     characters:
       "Soledad": {voice: bf_isabella, speed: 1.00}   # female, 36
       "Tormod": {voice: bm_lewis, speed: 0.95}   # male, 61
+  should-buses-be-free:   # upcoming 2027-06-22
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Teodora": {voice: bf_isabella, speed: 1.00}   # female, 47
+      "Ana Paula": {voice: bf_alice, speed: 1.00}   # female, 52
+  intelligent-speed-assistance:   # upcoming 2027-06-26
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Joaquín": {voice: bm_lewis, speed: 0.95}   # male, 56
+      "Aiko": {voice: bf_isabella, speed: 1.00}   # female, 43
