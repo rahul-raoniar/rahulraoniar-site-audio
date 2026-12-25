@@ -424,3 +424,10 @@ posts:
       "Einar": {voice: bm_lewis, speed: 0.95}
       "Thabo": {voice: bm_george, speed: 1.00}
       "The examiner": {voice: bf_alice, speed: 1.04}   # minor speaker
+  ants-never-get-stuck-in-traffic:   # upcoming 2027-07-17
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Goran": {voice: bm_george, speed: 1.00}
+      "Ngaire": {voice: bf_emma, speed: 0.95}
+      "A voice from the grass": {voice: bf_emma, speed: 0.95}   # Ngaire before she is seen
+      "The sergeant": {voice: bf_isabella, speed: 1.00}   # minor speaker
