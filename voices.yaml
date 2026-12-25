@@ -456,3 +456,9 @@ posts:
     characters:
       "Ieva": {voice: bf_alice, speed: 1.00}   # female, 34
       "Modou": {voice: bm_lewis, speed: 0.95}   # male, 68
+  painted-illusions:   # upcoming 2027-08-07
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Nerys": {voice: bf_emma, speed: 0.95}   # female, 57
+      "Lobsang": {voice: bm_george, speed: 1.00}   # male, 44
+      "Loudspeaker": {voice: bf_isabella, speed: 1.00}   # minor speaker
