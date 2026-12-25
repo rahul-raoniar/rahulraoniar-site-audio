@@ -417,3 +417,10 @@ posts:
       "Nilo": {voice: bm_george, speed: 1.00}   # male, 39
       "The driver": {voice: bm_lewis, speed: 0.95}   # minor speaker
       "The man with the cello": {voice: bm_daniel, speed: 1.04}   # minor speaker
+  licence-in-ten-minutes:   # upcoming 2027-07-13
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Refilwe": {voice: bf_isabella, speed: 1.00}
+      "Einar": {voice: bm_lewis, speed: 0.95}
+      "Thabo": {voice: bm_george, speed: 1.00}
+      "The examiner": {voice: bf_alice, speed: 1.04}   # minor speaker
