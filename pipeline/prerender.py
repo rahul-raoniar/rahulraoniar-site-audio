@@ -1,6 +1,6 @@
 """Voice upcoming story posts in advance, as locked draft releases. Run on Rahul's Mac, never on Actions.
 
-    python pipeline/prerender.py ~/Desktop/rahulraoniar-site/posts [--slug SLUG] [--force] [--dry-run]
+    python pipeline/prerender.py ~/Developer/sites/rahulraoniar-site/posts [--slug SLUG] [--force] [--dry-run]
 
 Upcoming posts live only in the private site repo, which this public repo has no key to, so they are voiced
 locally. Each episode goes up as a DRAFT release (tag ep-<slug>): a draft, and the files in it, can only be seen by

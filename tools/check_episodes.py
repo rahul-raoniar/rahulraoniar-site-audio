@@ -1,6 +1,6 @@
 """Check every episode release, published or draft, without changing any of them.
 
-    python tools/check_episodes.py ~/Desktop/rahulraoniar-site/posts /tmp/epcheck [SLUG ...]
+    python tools/check_episodes.py ~/Developer/sites/rahulraoniar-site/posts /tmp/epcheck [SLUG ...]
 
 Run it from this repo with the kokoro venv. Prints one row per episode and "N episodes checked, M with problems".
 A "silence of 2.0 s" right at the limit can be a natural scene break: listen before re-rendering.
