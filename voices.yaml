@@ -436,3 +436,8 @@ posts:
     characters:
       "Besnik": {voice: bm_george, speed: 1.00}
       "Aoife": {voice: bf_emma, speed: 0.95}
+  phantom-traffic-jam:   # upcoming 2027-07-24
+    narrator: {voice: bm_fable, speed: 1.00}
+    characters:
+      "Tevita": {voice: bm_george, speed: 1.00}
+      "Lucía": {voice: bf_isabella, speed: 1.00}
